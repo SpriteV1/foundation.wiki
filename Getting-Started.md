@@ -1,0 +1,26 @@
+Below you can find instructions on how to install and configure Foundation on your server.
+
+***
+
+### How To Set Up A MongoDB Database For Foundation
+Foundation requires MongoDB in order to function. The main reason I chose to use this for my plugin as opposed to something like MySQL is that MongoDB is a document-oriented NoSQL database service. This means that there are no complex tables to deal with, so if you want to go in and change data on the fly, you can thanks to it's JSON-style storage format.
+
+Here's how you can set it up on MongoDB Atlas to use Foundation:
+1. **Make An Account on MongoDB Atlas** - Don't worry, it's free. Just head to <https://atlas.mongodb.com/> and click "Get started free". From there, just fill in your information.
+2. **Build A Cluster** You should be brought to a screen saying "Build Your New Cluster". For the most part, you just leave everything the same except for Region. Obviously, you'd want to pick the region closest to where your Spigot server is hosted. When it comes to Instance Size, choose "M0" which is the free one. You're going to want to make sure you hit the "Select" button next to it. Once you've done that, scroll down to set up your Admin username and password. Be sure to make it something secure and take note of it so you don't forget it. Now you can go ahead and click "Confirm & Deploy" on the right to build your cluster.
+3. **Set Up IP Whitelist** - Since we have to wait to access our MongoDB cluster, we will go ahead and set up our IP whitelist. This allows us to tighten our security by only allowing IP addresses we choose to access and log in to the cluster. Click the "Security" tab just above our new cluster. Once there, you're going to want to click "IP Whitelist." A screen saying "No IPs Whitelisted" should appear, and from there you're going to want to go to the top right and click the little green button that says "Add IP Address." In the box titled "Whitelist Entry," you're going to want to type your Spigot server's IP address without the port and click "Confirm." You're going to want to do this for every IP address you want to be able to access your cluster.
+4. **Getting Your Connection Information** Now that we are allowed to connect to the service, we're going to need the information to do so. Click back on the "Overview" tab to go back to your cluster. From here, we want to click the gray button labeled "Connect" which should bring up a small screen. Where it says "Choose a connection method," we want to choose "Connect with MongoDB Compass." The URI Connection String is what we are after (so go ahead and copy it), and it is what you will want to put in the uri field in Foundation's `config.yml`. An example would be `"mongodb://<ADMIN>:<PASSWORD>@cluster0-shard-00-00-ys472.mongodb.net:27017,cluster0-shard-00-01-ys472.mongodb.net:27017,cluster0-shard-00-02-ys472.mongodb.net:27017/admin?replicaSet=Cluster0-shard-0&ssl=true"` with `<ADMIN>` being your administrative username and `<PASSWORD>` being your administrative password which we set up in step 2.
+5. **Download MongoDB Compass** We will need this to create our database and collections for Foundation. Just look above the "URI Connection String" and click on the download you will need for your personal computer.
+6. **Connect MongoDB Compass To Your Cluster** Once you have it downloaded, install it and then run it. The application should start up quickly. Once it opens, if you copied the "URI Connection String" then a dialog should appear stating "MongoDB connection string detected" and it will be asking if you want to use the connection string to fill out the form. Click "yes." It should have automatically filled out the connection form for you, all you have to do it put the administrative password in the password field and click the green "Connect" button.
+7. **Create Your Database and Collections** - Almost finished! Click the green button labeled "Create Database" and a dialog should come up. I recommend you make the database name "foundation" and the collection name "playerData" because the database and collection will go into the Foundation `config.yml`. Click the "Create Database" button one more time and you're done!
+
+***
+
+### Fresh Installation
+1. **Download Foundation** - Believe it or not, you _will_ need to download it first. Crazy, right?
+2. **Stop Your Server** - You don't really have to do this, however it is the "proper" way.
+3. **Move The `foundation-core-x.x.jar` File To Your Server** - Drop that bad boy right in to your `./plugins` directory.
+4. **Start (or Reload) Your Server** - Go grab a drink or something.
+5. **Configure The `config.yml` File For MongoDB** - `uri` is going to be the URI connection string used to connect to your cluster, `database` is going to be the database name, and `player_data_collection` is going to be the name of the collection you wish to store player data in. See step 4 of *How To Set Up A MongoDB Database For Foundation* for more information.
+6. **Restart (or Reload) Your Server** - If you get any errors, check your connection information to make sure it's valid.
+7. **Start Customizing Foundation** - Make it how you want. If there's something you'd like to be able to change but can't, let me know on GitHub. Create an issue and I'll try to implement your suggestion!
