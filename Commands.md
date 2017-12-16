@@ -1,0 +1,4 @@
+| Category | Command | Permissions | Description |
+| --- | --- | --- | --- |
+| Chat | `/nickname [player] <nickname>` | `f.nickname.self, f.nickname.others` | Changes the nickname of the specified player (or the sending player if no player name is provided). |
+| Gameplay | `/gamemode [player] <gamemode>` | `f.gamemode.self.survival, f.gamemode.self.creative, f.gamemode.self.adventure, f.gamemode.self.spectator, f.gamemode.others.survival, f.gamemode.others.creative, f.gamemode.others.adventure, f.gamemode.others.spectator` | Changed the gamemode of the specified player (or the sending player if no player name is provided).
