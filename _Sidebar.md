@@ -4,5 +4,5 @@
 1. [Commands](https://github.com/SpriteV1/foundation/wiki/Commands)
 
 ### **Configuration**
-1. Placeholders
-1. Default Config
+1. Placeholders(https://github.com/SpriteV1/foundation/wiki/Placeholders)
+1. Default Config(https://github.com/SpriteV1/foundation/wiki/Default-Config)
